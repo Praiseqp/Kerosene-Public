@@ -18,6 +18,7 @@
 //   noclip.cpp     Noclip (on foot and in vehicles)
 //   firstperson.cpp First Person: the game's own first-person view (build 1.0.2.1)
 //   weapons.cpp    Weapons: loadouts (presets, your own, a builder), give one, ammo, gun modes
+//   aimbot.cpp     Aim Assist: target selection, silent shots and lock indicators
 //   carry.cpp      Weapon carry classes and limits (build 1.0.2.1)
 //   bookmarks.cpp  Coordinate bookmarks, waypoint, undo last teleport
 //   locations.cpp  1,400+ named places to teleport to (locations.txt)
@@ -613,6 +614,10 @@ namespace selftest  { void tick(double now); }
 namespace lab       { void tick(double now); }
 namespace anims     { int buildMenu(); }  // scenario animations (animations.cpp)
 namespace weapons  {
+constexpr uint32_t kUnarmed = 0x5595784Fu;
+uint32_t currentWeapon(const Ped& p);
+enum class ProbeResult { Incomplete, Clear, Hit };
+ProbeResult probeLine(Vector3 from, Vector3 to, const Ped& ignore, Vector3& at, Entity& hitEnt);
 int buildMenu();
 std::vector<uint32_t> carriedList(const Ped& p);  // the weapons on p's body (what its wheel shows)
 bool giveTo(const Ped& p, uint32_t weapon);        // worker fiber: one weapon onto p's body (no swap, nothing thrown)
@@ -627,6 +632,15 @@ bool valid(uint32_t weapon);                        // IS_WEAPON_VALID (never Un
 std::string label(uint32_t weapon);                 // its name, "" when Kerosene's list doesn't have it
 void giveMe(uint32_t weapon);                       // into your hands, as the Weapons page gives (posts the job)
 std::vector<std::pair<uint32_t, std::string>> findWeapons(const std::string& text, size_t most);  // by name: every word
+}
+namespace aimbot {
+int buildMenu();
+void readSettings(const util::Ini& ini);
+void writeSettings(util::Ini& ini);
+void tick(double now);
+void draw();
+void reset();     // Turn Everything Off and Unload: remember that Aim Assist is off
+void shutdown();  // DLL detach or Reset Kerosene: clear tracking without writing settings
 }
 // Weapon carry limits and classes (carry.cpp): the game's 2 long guns / 2 handguns / 1 melee. Raising the limits is lab research only.
 namespace carry {

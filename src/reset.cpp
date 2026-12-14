@@ -67,6 +67,7 @@ void effectsOff() {
     world::reset();
     sandbox::reset();
     visuals::reset();
+    aimbot::shutdown();  // Stop without rewriting the settings file about to be backed up.
     npc::reset();
     vautodrive::reset();
     addons::event(KEROSENE_EVENT_EFFECTS_OFF);

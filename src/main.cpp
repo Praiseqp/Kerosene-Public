@@ -236,6 +236,7 @@ void uiMain() {
             PERF("remember::tick", remember::tick(now));
             PERF("updates::tick", updates::tick(now));
             PERF("weapons::tick", weapons::tick(now));
+            PERF("aimbot::tick", aimbot::tick(now));
             PERF("vehicles::tick", vehicles::tick(now));
             PERF("wardrobe::tick", wardrobe::tick(now));
             PERF("teleport::tick", teleport::tick(now));
@@ -263,6 +264,7 @@ void uiMain() {
             PERF("noclip::drawHud", noclip::drawHud());
             PERF("spooner::drawHud", spooner::drawHud());
             PERF("visuals::draw", visuals::draw());
+            PERF("aimbot::draw", aimbot::draw());
             PERF("speedometer::draw", speedometer::draw());
             perf::frameEnd(now);
         }
@@ -292,6 +294,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID reserved) {
         firstperson::shutdown();  // puts the game's camera call and view request back (no natives)
         keyboardHandlerUnregister(ui::onKeyboard);
         scriptUnregister(module);
+        aimbot::shutdown();
         instance::release();      // a copy that waits can take the game over (no natives)
         break;
     }
