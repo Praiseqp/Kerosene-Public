@@ -52,8 +52,13 @@ marked **N/A**, and say what to use instead.
   On a model you became the vest goes on its look: whether that gives armour isn't checked yet. If it ends with "No
   armour", ViceHook.log has every vital before and after each step (`armour:` lines): please send it.
 - Auto Drive (0.11.0): the game's driver AI drives, so it drives like the game's traffic (Calm waits at lights; a road it
-  can't route to ends with "the car isn't moving"). A car goes to the road nearest the target. Cars are checked in game;
-  boats, helicopters (they land at the end) and planes (handed back to you in the air) use the game's pilot tasks with
+  can't route to ends with "the car isn't moving"). Drive to Waypoint in a road style keeps your camera and aims about
+  100 m ahead along the map route, updating the task when that aim moves 30 m. This needs game build 1.0.2.1 and a
+  readable route to your pin. If GPS drops out for a second, the driver heads for the road nearest the pin until the
+  route is available again. The driver can still take a different turn. If GPS distance keeps growing while the car
+  moves, it retries twice before handing control back. Route following and retries have only been tested in the
+  simulator. Off-Road, Cruise Around and trips to saved or named places ignore the map route.
+  Boats, helicopters (they land at the end) and planes (handed back to you in the air) use the game's pilot tasks with
   GTA V's arguments and aren't checked yet. The driving styles are GTA V's driving-style flags: if one misbehaves, the log
   line (`autodrive:`) names it.
 - Another program in front (0.11.0): the controller works the menu only while nothing of that program lies over the
