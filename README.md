@@ -136,8 +136,9 @@ folder. Linux: a user runs it on larp under Wine/Proton (install into larp's fol
 - **Training Levels (game 1.0.2.1):** each character's strength, cardio and focus level, points and workouts, locks
   that hold between sessions, Max Out Training, and max health and stamina (+10 per level, as the game's workouts
   give). Save and reload after a strength change to see the new body.
-- **Menu:** Remember Options, Key Bindings, hotkeys on keyboard or pad, 8 languages, custom themes, addons, Reset
-  Kerosene (settings and characters back to how they were)
+- **Menu:** Favorites (F on any on/off row, then all of them on or off with one row), Remember Options,
+  Key Bindings, hotkeys on keyboard or pad, 8 languages, custom themes, addons, Reset Kerosene (settings and
+  characters back to how they were)
 
 Every feature, with its status, is in [docs/FEATURES.md](docs/FEATURES.md).
 
@@ -160,6 +161,7 @@ anything not translated yet shows in English. To translate: [docs/TRANSLATING.md
 | Move / change value | Arrows (or Num 8 2 4 6) | d-pad |
 | Select / Back | Enter (Num 5) / Backspace or - (Num 0) | A / B (cross / circle) |
 | Ghost Observer / Noclip / First Person / Clean recording | F9 / F11 / F5 / F8 under VIctory* | two buttons you pick* |
+| Add / remove a favorite (on/off rows) | F, with the menu open | |
 | Any row of the menu (Key Bindings) | a key or combination you pick | two buttons you pick |
 | Noclip, freecam | WASD, Space/E up, Ctrl/Q down, Shift fast, Alt slow | sticks, triggers |
 | Spooner Mode on / off | F6 (F12 under darner, Home under larp, End under Nerr, F9 under MiniXS, F1 under Vodka)* | two buttons you pick* |
